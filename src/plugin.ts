@@ -1,6 +1,6 @@
 // src/plugin.ts
 /**
- * @omadia/integration-bexio — plugin entry point. `kind: integration`.
+ * @idaria/integration-bexio — plugin entry point. `kind: integration`.
  *
  * activate():
  *   1. reads the Bexio PAT (vault secret) + optional base URL / caps (config),
@@ -9,7 +9,7 @@
  *   4. registers the five per-resource read tools + `bexio_get`. READ-ONLY.
  *   5. runs a non-blocking connectivity probe (GET /3.0/permissions).
  */
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 import { BexioClient } from './bexioClient.ts';
 import { BexioResponseCache } from './bexioResponseCache.ts';
@@ -32,7 +32,7 @@ export async function activate(ctx: PluginContext): Promise<BexioPluginHandle> {
 
   if (!ctx.http) {
     throw new Error(
-      '@omadia/integration-bexio: ctx.http is unavailable — the manifest must declare permissions.network.outbound (api.bexio.com)',
+      '@idaria/integration-bexio: ctx.http is unavailable — the manifest must declare permissions.network.outbound (api.bexio.com)',
     );
   }
   const httpFetch = ctx.http.fetch.bind(ctx.http) as typeof fetch;

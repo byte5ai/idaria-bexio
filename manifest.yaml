@@ -1,7 +1,7 @@
 schema_version: "1"
 
 # ===========================================================================
-# @omadia/integration-bexio — Bexio (Swiss SME accounting/ERP/CRM)
+# @idaria/integration-bexio — Bexio (Swiss SME accounting/ERP/CRM)
 # A kind:integration plugin. Publishes a shared PAT-authenticated Bexio API
 # client ('bexio.client') + a short-TTL read cache ('bexio.cache'), and
 # contributes six read-only resource tools + a generic bexio_get.
@@ -9,18 +9,18 @@ schema_version: "1"
 # ===========================================================================
 
 identity:
-  id: "@omadia/integration-bexio"
+  id: "@idaria/integration-bexio"
   kind: "integration"
   domain: "bexio"
   name: "Bexio (Swiss SME software)"
-  version: "0.3.0"
-  description: "Bexio connector for omadia. PAT-authenticated read-only REST client. Publishes the 'bexio.client' + 'bexio.cache' services and contributes read tools for contacts, invoices, quotes (Offerten), orders, items and projects."
+  version: "0.4.0"
+  description: "Bexio connector for idaria. PAT-authenticated read-only REST client. Publishes the 'bexio.client' + 'bexio.cache' services and contributes read tools for contacts, invoices, quotes (Offerten), orders, items and projects."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
-  homepage: "https://github.com/byte5ai/omadia-bexio"
+  homepage: "https://github.com/byte5ai/idaria-bexio"
   icon: "./assets/icon.svg"
   categories:
     - "integration"
@@ -50,7 +50,7 @@ setup:
       ### 1. Create a Personal Access Token
       1. Go to [developer.bexio.com/pat](https://developer.bexio.com/pat) and
          sign in with your Bexio account.
-      2. Create a new token, give it a name (e.g. "omadia"), and copy the token
+      2. Create a new token, give it a name (e.g. "idaria"), and copy the token
          **value** immediately (it is shown only once).
 
       > A PAT has your account's full default scopes and is valid for **6
@@ -82,7 +82,7 @@ setup:
       ### 1. Personal Access Token erstellen
       1. [developer.bexio.com/pat](https://developer.bexio.com/pat) öffnen und
          mit dem Bexio-Konto anmelden.
-      2. Neuen Token erstellen, benennen (z.B. „omadia") und den **Token-Wert**
+      2. Neuen Token erstellen, benennen (z.B. „idaria") und den **Token-Wert**
          sofort kopieren (wird nur einmal angezeigt).
 
       > Ein PAT hat die vollen Standard-Scopes des Kontos und ist **6 Monate**

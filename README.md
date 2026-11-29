@@ -1,11 +1,11 @@
 <div align="center">
 
-# @omadia/integration-bexio
+# @idaria/integration-bexio
 
 ### Let your agents answer questions from Bexio — allow-listed, cached, read-only.
 
 A **Bexio** (Swiss SME accounting / ERP / CRM) integration for
-[omadia](https://omadia.ai). It connects your Bexio account to your omadia
+[idaria](https://idaria.ai). It connects your Bexio account to your idaria
 agents: a shared, allow-listed Bexio REST client is published to the service
 registry, and read-only tools let agents answer questions about contacts,
 invoices, quotes, orders, items, and projects.
@@ -15,7 +15,7 @@ invoices, quotes, orders, items, and projects.
 [![Bexio](https://img.shields.io/badge/Bexio-API-1AB394.svg)](#bexio-setup-one-time)
 [![Read-only](https://img.shields.io/badge/writes-none-brightgreen.svg)](#the-tools)
 
-[**omadia**](https://github.com/byte5ai/omadia) · [**Website**](https://omadia.ai) · [**Setup**](#bexio-setup-one-time) · [**Tools**](#the-tools) · [**Build**](#build--install)
+[**idaria**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Setup**](#bexio-setup-one-time) · [**Tools**](#the-tools) · [**Build**](#build--install)
 
 </div>
 
@@ -57,7 +57,7 @@ src/
 
 1. Go to [developer.bexio.com/pat](https://developer.bexio.com/pat) and sign in
    with your Bexio account.
-2. Create a new **Personal Access Token**, name it (e.g. "omadia"), and copy the
+2. Create a new **Personal Access Token**, name it (e.g. "idaria"), and copy the
    token **value** immediately — it is shown only once.
 3. Install the plugin and paste the token into the **API Token** field (or set
    the `BEXIO_API_TOKEN` env var).
@@ -74,7 +74,7 @@ warning.
 
 ### Setup fields
 
-The field keys map 1:1 to `BEXIO_*` environment variables (omadia loads plugin
+The field keys map 1:1 to `BEXIO_*` environment variables (idaria loads plugin
 config from the host `.env` by the uppercased key).
 
 | Field | Env var | Default | Purpose |
@@ -136,7 +136,7 @@ error instead of reaching an arbitrary endpoint.
 ## Consuming the client from another plugin
 
 ```ts
-import type { BexioClient } from '@omadia/integration-bexio';
+import type { BexioClient } from '@idaria/integration-bexio';
 
 const bexio = ctx.services.get<BexioClient>('bexio.client');
 if (!bexio) {
@@ -161,7 +161,7 @@ npm install
 npm run typecheck   # tsc gate (see "Typecheck" below)
 npm test            # node --test — unit tests for the client, cache, resources, tools
 npm run build       # esbuild-bundles src/plugin.ts → dist/plugin.js, then zips
-# → out/omadia-integration-bexio-0.2.0.zip
+# → out/idaria-integration-bexio-0.2.0.zip
 ```
 
 Install the resulting ZIP:
@@ -172,11 +172,11 @@ Install the resulting ZIP:
 
 ### Typecheck
 
-`tsconfig.json` resolves `@omadia/plugin-api` types via `paths`, pointing at an
-adjacent omadia checkout (`../odoo-bot/middleware/packages/plugin-api/dist`).
-Point it at wherever your built `@omadia/plugin-api` type declarations live —
+`tsconfig.json` resolves `@idaria/plugin-api` types via `paths`, pointing at an
+adjacent idaria checkout (`../odoo-bot/middleware/packages/plugin-api/dist`).
+Point it at wherever your built `@idaria/plugin-api` type declarations live —
 this package is not published to npm. The esbuild build does not need it
-(`@omadia/plugin-api` is `external`, provided by the host at runtime).
+(`@idaria/plugin-api` is `external`, provided by the host at runtime).
 
 ## Limitations & caveats
 
