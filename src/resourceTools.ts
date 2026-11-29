@@ -6,7 +6,7 @@
  * OR explicit `criteria` (raw Bexio search array), OR a plain paginated list.
  * All reads go through the short-TTL cache. READ-ONLY.
  */
-import type { NativeToolHandler, NativeToolSpec } from '@omadia/plugin-api';
+import type { NativeToolHandler, NativeToolSpec } from '@idaria/plugin-api';
 
 import type { BexioClient, SearchCriterion } from './bexioClient.ts';
 import { BexioApiError, BexioAuthError, BexioRateLimitError } from './bexioClient.ts';

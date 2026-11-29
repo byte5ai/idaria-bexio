@@ -4,7 +4,7 @@
  * READ-ONLY. The `resource` enum is guarded against the allow-list; anything
  * else returns a clear error rather than reaching an arbitrary endpoint.
  */
-import type { NativeToolHandler, NativeToolSpec } from '@omadia/plugin-api';
+import type { NativeToolHandler, NativeToolSpec } from '@idaria/plugin-api';
 
 import type { BexioClient } from './bexioClient.ts';
 import type { BexioResponseCache } from './bexioResponseCache.ts';
