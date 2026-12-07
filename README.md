@@ -157,8 +157,8 @@ Requires Node ≥ 20 (pinned in `.nvmrc`).
 
 ```bash
 nvm use
-npm install
-npm run typecheck   # tsc gate (see "Typecheck" below)
+npm ci
+npm run typecheck   # tsc gate
 npm test            # node --test — unit tests for the client, cache, resources, tools
 npm run build       # esbuild-bundles src/plugin.ts → dist/plugin.js, then zips
 # → out/idaria-integration-bexio-0.2.0.zip
@@ -170,13 +170,17 @@ Install the resulting ZIP:
 - **Hub:** publish to the registry (`scripts/publish.mjs`), then *Store → Hub →
   install*.
 
-### Typecheck
+### SDK and `compat.core`
 
-`tsconfig.json` resolves `@idaria/plugin-api` types via `paths`, pointing at an
-adjacent idaria checkout (`../odoo-bot/middleware/packages/plugin-api/dist`).
-Point it at wherever your built `@idaria/plugin-api` type declarations live —
-this package is not published to npm. The esbuild build does not need it
-(`@idaria/plugin-api` is `external`, provided by the host at runtime).
+`@idaria/plugin-api` comes from npm, pinned to an exact version in
+`devDependencies`; `npm ci` is the whole setup, no core checkout is needed. That
+version equals the lower bound of `compat.core` in `manifest.yaml` (ADR 0405 in
+byte5ai/idaria): the packaging script fails if they differ, so raise both
+together. The host provides the package at runtime (a peer, `external` in the
+bundle).
+
+A version built this way installs only on idaria v0.273 or later
+(`compat.core` `>=1.120.0`); check the target hosts before publishing to the Hub.
 
 ## Limitations & caveats
 
