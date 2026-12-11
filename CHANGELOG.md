@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Build: `@idaria/plugin-api` comes from npm as the exact devDependency `1.120.0` (ADR 0405 in byte5ai/idaria); no core checkout is needed any more.
+- Build: `@idaria/plugin-api` comes from npm as the exact devDependency `1.120.0` (ADR 0405 in byte5ai/idaria); no kernel checkout is needed any more.
+- Texts use the words of the binding idaria glossary (`docs/terminology.md` in byte5ai/idaria): the manifest description says "integration" instead of "connector", the README says "kernel" and "idaria Hub", `scripts/publish.mjs` prints "source before/after". Prose only, no code name changed.
 - The manifest's `compat.core` is now `>=1.120.0 <2.0`, equal to that devDependency; the packaging script fails if the two differ.
 - Rollout: the next published version installs only on idaria v0.271.1 or later. idaria.byte5.net runs v0.267, so publish to the Hub only after its next update.
 
