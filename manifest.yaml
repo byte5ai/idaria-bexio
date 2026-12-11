@@ -14,7 +14,7 @@ identity:
   domain: "bexio"
   name: "Bexio (Swiss SME software)"
   version: "0.4.0"
-  description: "Bexio connector for idaria. PAT-authenticated read-only REST client. Publishes the 'bexio.client' + 'bexio.cache' services and contributes read tools for contacts, invoices, quotes (Offerten), orders, items and projects."
+  description: "Bexio integration for idaria. PAT-authenticated read-only REST client. Publishes the 'bexio.client' + 'bexio.cache' services and contributes read tools for contacts, invoices, quotes (Offerten), orders, items and projects."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
