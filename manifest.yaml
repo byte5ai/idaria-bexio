@@ -13,7 +13,7 @@ identity:
   kind: "integration"
   domain: "bexio"
   name: "Bexio (Swiss SME software)"
-  version: "0.4.0"
+  version: "0.5.0"
   description: "Bexio integration for idaria. PAT-authenticated read-only REST client. Publishes the 'bexio.client' + 'bexio.cache' services and contributes read tools for contacts, invoices, quotes (Offerten), orders, items and projects."
   authors:
     - name: "byte5 GmbH"
@@ -29,7 +29,9 @@ identity:
 compat:
   # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is the first version on npm.
   # (Previous floor: >=1.78.0.)
-  core: ">=1.120.0 <2.0"
+  # 2.x: the kernel's glossary code names (byte5ai/idaria#2978, plugin-api 2.0.0).
+  # A 1.x kernel refuses this package; a 2.x kernel refuses a range that ends below 2.
+  core: ">=2.0.0 <3.0"
   node: ">=20"
 
 depends_on: []

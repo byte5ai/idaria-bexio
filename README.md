@@ -179,8 +179,8 @@ byte5ai/idaria): the packaging script fails if they differ, so raise both
 together. The host provides the package at runtime (a peer, `external` in the
 bundle).
 
-A version built this way installs only on idaria v0.271.1 or later
-(`compat.core` `>=1.120.0`); check the target hosts before publishing to the idaria Hub.
+A version built this way installs only on an idaria release of the core 2.x line
+(`compat.core` `>=2.0.0 <3.0`); check the target hosts before publishing to the idaria Hub.
 
 ## Limitations & caveats
 
