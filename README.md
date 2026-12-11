@@ -166,7 +166,7 @@ npm run build       # esbuild-bundles src/plugin.ts → dist/plugin.js, then zip
 
 Install the resulting ZIP:
 
-- **Local / smoke:** Admin UI → *Store → Lokal → Upload* → drop the `.zip`.
+- **Local / smoke:** idaria Admin → *Store → Lokal → Upload* → drop the `.zip`.
 - **Hub:** publish to the idaria Hub (`scripts/publish.mjs`), then *Store → Hub →
   install*.
 
